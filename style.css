@@ -1,0 +1,371 @@
+/* ============================================================
+   Srikrishna College Bagula — Dept. of Computer Science
+   Design language: bold, easy, type-led (baby robot hero)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Sora:wght@400;500;600&display=swap');
+
+:root {
+  /* --- Color tokens --- */
+  --white:      #ffffff;
+  --off-white:  #f5f6f8;
+  --ink:        #14141a;
+  --ink-soft:   #5c5f6a;
+  --line:       #e7e8ec;
+  --pop:        #3d5bff;
+  --pop-deep:   #2740c9;
+  --lime:       #c6f135;
+
+  /* --- Type tokens --- */
+  --font-display: 'Unbounded', sans-serif;
+  --font-body:    'Sora', sans-serif;
+
+  /* --- Layout tokens --- */
+  --max-width: 1040px;
+  --radius: 20px;
+  --radius-sm: 10px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* ============================================================
+   Reset & base
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 0.5em;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+p { margin: 0 0 1em; color: var(--ink-soft); }
+
+a { color: var(--pop); text-decoration: none; }
+
+button { cursor: pointer; }
+
+about, Subjects, Footer, section, header, nav, footer { display: block; }
+
+::selection { background: var(--lime); color: var(--ink); }
+
+:focus-visible {
+  outline: 2.5px solid var(--pop);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+
+header {
+  padding: 1.4rem var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+header h1 {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+  font-weight: 700;
+}
+
+header h1::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pop);
+  flex-shrink: 0;
+}
+
+header h1 ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 0.65em;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+header h1 br { display: none; }
+
+nav {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: var(--off-white);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+nav a:hover, nav a:focus-visible {
+  background: var(--pop);
+  color: var(--white);
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   Hero — huge type does the work
+   ============================================================ */
+
+.hero {
+  max-width: var(--max-width);
+  margin: clamp(2rem, 6vw, 4rem) auto clamp(3rem, 6vw, 5rem);
+  padding: clamp(3rem, 8vw, 6rem) var(--gutter);
+  border-radius: var(--radius);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #14141a;
+  background-image:
+    linear-gradient(180deg, rgba(10, 10, 14, 0.5) 0%, rgba(10, 10, 14, 0.8) 100%),
+    url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSR-2wyDRgmwP-1L85nYxPSbrnOnNF_S2fJoYufYrj77MXdnGjCJ0vKBVo&s');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero h2,
+.hero h2::after {
+  color: var(--white);
+}
+
+.hero h2 {
+  font-size: clamp(2.6rem, 8vw, 5.2rem);
+  max-width: 12ch;
+}
+
+.hero h2::after {
+  content: '.';
+  color: var(--lime);
+}
+
+.hero p {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 1.2rem;
+  max-width: 42ch;
+}
+
+.hero button {
+  margin-top: 1.8rem;
+  background: var(--lime);
+  color: var(--ink);
+  border: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 1rem 1.9rem;
+  border-radius: 999px;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.hero button:hover,
+.hero button:focus-visible {
+  background: var(--white);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   About
+   ============================================================ */
+
+.about {
+  max-width: var(--max-width);
+  margin: clamp(3rem, 6vw, 5rem) auto;
+  padding-inline: var(--gutter);
+}
+
+.about h3 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  max-width: 20ch;
+}
+
+.about p {
+  max-width: 60ch;
+  font-size: 1.05rem;
+  background: var(--off-white);
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--radius);
+}
+
+/* ============================================================
+   Subjects
+   ============================================================ */
+
+.subjects {
+  max-width: var(--max-width);
+  margin: clamp(3rem, 6vw, 5rem) auto clamp(4rem, 8vw, 6rem);
+  padding-inline: var(--gutter);
+}
+
+.subjects h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  margin-bottom: 1.5rem;
+}
+
+/* Semester-level <details> */
+.subjects > details {
+  background: var(--off-white);
+  border-radius: var(--radius);
+  margin-bottom: 0.8rem;
+  overflow: hidden;
+}
+
+.subjects > details > summary {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--ink);
+  padding: 1.2rem 1.5rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.15s ease;
+}
+
+.subjects > details > summary::-webkit-details-marker { display: none; }
+
+.subjects > details > summary::after {
+  content: '↓';
+  color: var(--pop);
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+.subjects > details[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.subjects > details > summary:hover {
+  background: #ececf1;
+}
+
+.subjects > details[open] {
+  outline: 2px solid var(--pop);
+  outline-offset: -2px;
+}
+
+/* Subject-level <details> */
+.subjects > details > details {
+  margin: 0 0.9rem 0.9rem;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+}
+
+.subjects > details > details > summary {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  padding: 0.9rem 1.1rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.subjects > details > details > summary::-webkit-details-marker { display: none; }
+
+.subjects > details > details > summary::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+  flex-shrink: 0;
+}
+
+/* Unit lists — friendly chips */
+.subjects ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 1.1rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.subjects ul li {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: var(--off-white);
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+
+footer {
+  padding: 2rem var(--gutter);
+  text-align: center;
+}
+
+footer p {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .about p { padding: 1.2rem 1.3rem; }
+  .subjects > details > summary { padding: 1rem 1.2rem; }
+}
